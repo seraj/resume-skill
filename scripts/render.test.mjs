@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
 import { promisify } from "node:util";
+import { inflateSync } from "node:zlib";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
 import { buildResumePdf } from "./build.mjs";
 import { collectStrings } from "./schema.mjs";
@@ -43,6 +44,21 @@ function findOverlaps(items) {
   );
 }
 
+/** Glyphs mapped to several letters, like a joined "fi". Some resume parsers keep only the first letter. */
+function findJoinedLetters(pdf) {
+  const raw = pdf.toString("latin1");
+  const streams = [...raw.matchAll(/stream\r?\n([\s\S]*?)\r?\nendstream/g)].flatMap(([, body]) => {
+    try {
+      return [inflateSync(Buffer.from(body, "latin1")).toString("latin1")];
+    } catch {
+      return []; // Not a compressed stream.
+    }
+  });
+  const maps = streams.filter((text) => text.includes("beginbfrange"));
+  assert.ok(maps.length > 0, "no character maps found");
+  return maps.flatMap((text) => text.match(/<[0-9a-f]{4}(?: ?[0-9a-f]{4})+>/gi) ?? []);
+}
+
 const printedStrings = (resume) =>
   collectStrings(resume)
     .filter(([field]) => !field.startsWith("sectionOrder") && !/\.link$/.test(field))
@@ -53,6 +69,11 @@ for (const themeName of Object.keys(THEMES)) {
     const pages = await readPages(await buildResumePdf(example, { themeName }));
     assert.equal(pages.length, 1);
     for (const value of printedStrings(example)) assert.ok(pages[0].includes(value), `missing: ${value}`);
+  });
+
+  test(`${themeName}: letters are never joined into one glyph`, async () => {
+    const pdf = await buildResumePdf({ name: "Ada", summary: "Setflow profile office affluent waffle fjord -> => != // www" }, { themeName });
+    assert.deepEqual(findJoinedLetters(pdf), []);
   });
 
   test(`${themeName}: long resumes flow onto more pages without losing jobs`, async () => {

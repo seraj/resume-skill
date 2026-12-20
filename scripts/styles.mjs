@@ -2,10 +2,13 @@ import { StyleSheet } from "@react-pdf/renderer";
 
 const SIDEBAR_WIDTH = 178;
 
+// A joined "fi" is one glyph, and some PDF readers and resume parsers then read "profile" as "profle".
+const NO_JOINED_LETTERS = { liga: 0, clig: 0, calt: 0 };
+
 export function createStyles(theme, fontFamily) {
   const { colors: c, size, padX, padY, gap } = theme;
   return StyleSheet.create({
-    page: { paddingVertical: padY, paddingHorizontal: padX, fontFamily, fontSize: size, color: c.text, lineHeight: 1.45 },
+    page: { paddingVertical: padY, paddingHorizontal: padX, fontFamily, fontSize: size, color: c.text, lineHeight: 1.45, fontFeatureSettings: NO_JOINED_LETTERS },
     bold: { fontWeight: 700 },
     muted: { color: c.muted },
     row: { flexDirection: "row", flexWrap: "wrap", alignItems: "baseline" },
