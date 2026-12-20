@@ -1,0 +1,32 @@
+{
+  "name": "Ada Example",
+  "title": "Senior Frontend Engineer",
+  "email": "ada@example.com",
+  "phone": "+90 555 000 00 00",
+  "location": "İzmir, Türkiye",
+  "links": ["https://example.com", "https://github.com/example"],
+  "summary": "Frontend engineer with 8 years of experience building booking and payment products in React and TypeScript.",
+  "skills": [
+    { "label": "Frontend", "items": ["React", "Next.js", "TypeScript"] },
+    { "label": "Testing", "items": ["Playwright", "Vitest"] }
+  ],
+  "languages": ["English (Professional)", "Turkish (Native)"],
+  "experience": [
+    {
+      "company": "Example Travel",
+      "role": "Senior Frontend Engineer",
+      "period": "Mar 2021 - Present",
+      "location": "Remote",
+      "link": "https://example.com",
+      "points": [
+        "Rebuilt the checkout in Next.js, cutting load time from 4.1s to 1.8s.",
+        { "text": "Led the design system used by three product teams:", "sub": ["Documented 40 components.", "Added visual regression tests."] }
+      ]
+    },
+    { "company": "Sample Studio", "role": "Frontend Developer", "period": "2017 - 2021", "points": ["Built client sites in React."] }
+  ],
+  "projects": [{ "name": "tiny-dates", "link": "https://github.com/example/tiny-dates", "points": ["Open-source date picker for React."] }],
+  "education": [{ "school": "Example University", "degree": "BSc Computer Engineering", "period": "2013 - 2017" }],
+  "certifications": [{ "name": "Cloud Practitioner", "issuer": "AWS", "date": "2023" }],
+  "sectionOrder": ["skills", "experience", "projects", "education", "certifications"]
+}
